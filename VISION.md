@@ -31,9 +31,9 @@ never starts.
   `source_unavailable`) to prompt/skip/error, and `restore_failure` reports the
   reason, action and whether the token should be discarded.
 - Untrusted text at every layer. `source_label` is plain text, never markup:
-  the generic portal rejects labels over 256 bytes, libportal truncates on a
-  UTF-8 boundary, COSMIC and XDPH strip C0/DEL/bidi controls, pickers own final
-  escaping.
+  the generic portal and libportal reject labels over 256 bytes, COSMIC and XDPH
+  strip C0/DEL/bidi controls and truncate at 256 bytes on a UTF-8 boundary,
+  pickers own final escaping.
 - Confidentiality beats convenience. An application-supplied regex must not
   redirect an old token to another app's window: `same_app` aliases rescue
   silently, `any_app` matches require re-consent through the picker.
@@ -79,5 +79,6 @@ build and CI maintenance.
 Canix consumes it as the `screencast-portal-rfc` flake input:
 `root/modules/desktop/cosmic.nix` enables the module on COSMIC desktops, and
 `root/hosts/atlas/features/desktop.nix` sets `usePatched = false` to keep Atlas
-on unpatched upstream packages while the RFC is disabled. The flake follows the
-fleet's nixpkgs pin so patch checks cover the package Canix actually consumes.
+on unpatched upstream packages while the RFC is disabled. Canix's input follows
+the fleet's nixpkgs pin, so the patched packages are built against the nixpkgs
+Canix consumes.
